@@ -1,0 +1,311 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* نظام التصميم المتطور للتعليم الإسلامي - جميع الألوان HSL */
+
+@layer base {
+  :root {
+    /* خلفيات رئيسية - تدرج دافئ */
+    --background: 42 35% 96%;
+    --foreground: 220 25% 12%;
+
+    /* البطاقات مع تأثير دافئ */
+    --card: 0 0% 100%;
+    --card-foreground: 220 25% 12%;
+
+    /* النوافذ المنبثقة */
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 25% 12%;
+
+    /* الألوان الأساسية - أخضر زيتوني غني */
+    --primary: 120 28% 22%;
+    --primary-foreground: 42 35% 96%;
+    --primary-light: 120 28% 32%;
+    --primary-dark: 120 28% 12%;
+    --primary-hover: 120 28% 28%;
+
+    /* الألوان الثانوية - ذهبي دافئ */
+    --secondary: 42 35% 92%;
+    --secondary-foreground: 220 25% 12%;
+    --gold: 45 88% 58%;
+    --gold-light: 45 88% 72%;
+    --gold-dark: 45 88% 45%;
+
+    /* الألوان المكتومة */
+    --muted: 42 25% 94%;
+    --muted-foreground: 220 15% 55%;
+
+    /* ألوان التأكيد - فيروزي دافئ */
+    --accent: 170 45% 88%;
+    --accent-foreground: 220 25% 12%;
+
+    /* ألوان التحذير */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    
+    /* ألوان النجاح */
+    --success: 142 76% 36%;
+    --success-foreground: 210 40% 98%;
+
+    /* الحدود والمدخلات */
+    --border: 42 25% 88%;
+    --input: 42 25% 92%;
+    --ring: 120 28% 22%;
+
+    /* التدرجات المتطورة */
+    --gradient-primary: linear-gradient(135deg, hsl(120 28% 22%), hsl(120 28% 32%), hsl(120 25% 40%));
+    --gradient-secondary: linear-gradient(135deg, hsl(45 88% 58%), hsl(45 88% 72%));
+    --gradient-warm: linear-gradient(180deg, hsl(42 35% 96%), hsl(42 25% 94%));
+    --gradient-elegant: linear-gradient(135deg, hsl(170 45% 88%), hsl(42 35% 92%));
+    --gradient-hero: linear-gradient(135deg, hsl(120 28% 15%), hsl(120 28% 25%), hsl(45 88% 58%));
+
+    /* الظلال المتطورة */
+    --shadow-soft: 0 4px 20px hsl(120 28% 22% / 0.08);
+    --shadow-card: 0 8px 35px hsl(120 28% 22% / 0.12);
+    --shadow-gold: 0 4px 25px hsl(45 88% 58% / 0.3);
+    --shadow-elegant: 0 12px 40px hsl(120 28% 22% / 0.15);
+    --shadow-glow: 0 0 30px hsl(45 88% 58% / 0.4);
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-arabic;
+    font-feature-settings: "liga" 1, "calt" 1;
+  }
+
+  /* تحسين النصوص العربية */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-arabic-display;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.025em;
+  }
+
+  .prose {
+    @apply font-arabic;
+    line-height: 1.8;
+  }
+
+  /* تحسين الخطوط للمحتوى الديني */
+  .verse-text {
+    @apply font-arabic-display text-lg leading-relaxed;
+    font-weight: 500;
+    color: hsl(var(--primary));
+  }
+
+  .hadith-text {
+    @apply font-arabic text-base leading-loose;
+    font-style: italic;
+    color: hsl(var(--primary-dark));
+  }
+}
+
+/* تأثيرات مخصصة متطورة */
+@layer components {
+  .glass-effect {
+    backdrop-filter: blur(16px) saturate(180%);
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .glass-dark {
+    backdrop-filter: blur(16px) saturate(180%);
+    background: rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .card-hover {
+    @apply transition-all duration-500 hover:shadow-elegant hover:-translate-y-2 hover:scale-[1.02];
+  }
+
+  .card-luxury {
+    @apply bg-gradient-elegant shadow-card border border-border/50 backdrop-blur-sm;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .card-luxury:hover {
+    @apply shadow-elegant -translate-y-3 scale-[1.03];
+    box-shadow: var(--shadow-elegant), var(--shadow-glow);
+  }
+
+  .gradient-text {
+    background: var(--gradient-hero);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradient-shift 3s ease infinite;
+  }
+
+  .gradient-border {
+    background: var(--gradient-primary);
+    padding: 2px;
+    border-radius: 12px;
+  }
+
+  .gradient-border > * {
+    background: hsl(var(--card));
+    border-radius: 10px;
+  }
+
+  .smooth-scroll {
+    scroll-behavior: smooth;
+  }
+
+  /* تأثيرات الظهور المتطورة */
+  .animate-on-scroll {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .animate-fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fade-up 0.8s ease-out forwards;
+  }
+
+  .animate-slide-in {
+    opacity: 0;
+    transform: translateX(-30px);
+    animation: slide-in 0.6s ease-out forwards;
+  }
+
+  .floating-element {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .glow-effect {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  /* تأثير الكتابة */
+  .typewriter {
+    overflow: hidden;
+    border-right: 2px solid hsl(var(--gold));
+    white-space: nowrap;
+    margin: 0 auto;
+    animation: typewriter 3.5s steps(30, end), blink 0.8s infinite;
+  }
+
+  @keyframes typewriter {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+
+  @keyframes blink {
+    from, to { border-color: transparent; }
+    50% { border-color: hsl(var(--gold)); }
+  }
+
+  @keyframes fade-up {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slide-in {
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* تأثيرات التفاعل */
+  .interactive-card {
+    @apply transition-all duration-300 cursor-pointer;
+    transform-style: preserve-3d;
+  }
+
+  .interactive-card:hover {
+    transform: rotateY(5deg) rotateX(5deg) translateY(-5px);
+  }
+
+  .pulse-border {
+    position: relative;
+  }
+
+  .pulse-border::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: var(--gradient-primary);
+    border-radius: inherit;
+    opacity: 0.6;
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .pulse-border > * {
+    position: relative;
+    z-index: 1;
+  }
+}
